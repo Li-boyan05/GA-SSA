@@ -195,6 +195,69 @@ $$
 
 ## Results
 
+GA-SSA ranks first on the CEC 2022 suite, with an average rank of 1.17 and a CPS of 1.0000. On synthetic goaf inversion, its maximum mean relative error is 3.5%. Its running time is about twice that of GA or SSA.
+
+The results below are those reported in the manuscript: MATLAB R2024a on Windows 11, population 50, 500 iterations and 50 independent runs. The CEC 2022 suite is called the enhanced CEC (ECEC) set in the manuscript. W/T/L is counted from each competitor's point of view against the reference algorithm. Best values are in bold.
+
+### Primary swarm algorithms (classical 23 functions)
+
+| Algorithm | Avg. rank | CPS | Avg. time (s) | W/T/L |
+| --- | --- | --- | --- | --- |
+| **GA** | **1.17** | **0.9760** | 0.0564 | Reference |
+| PSO | 1.83 | 0.9028 | 0.0571 | 3/1/19 |
+| BA | 3.00 | 0.0000 | **0.0501** | 0/0/23 |
+
+![Mean convergence curves of GA, PSO and BA on the classical 23 functions](docs/figures/primary_classic23.png)
+
+### Advanced swarm algorithms (classical 23 functions)
+
+| Algorithm | Avg. rank | CPS | Avg. time (s) | W/T/L |
+| --- | --- | --- | --- | --- |
+| **SSA** | **1.57** | **0.8487** | **0.0723** | Reference |
+| GWO | 2.04 | 0.6830 | 0.0910 | 3/4/16 |
+| GOA | 2.39 | 0.3404 | 0.3101 | 6/4/13 |
+
+![Mean convergence curves of SSA, GWO and GOA on the classical 23 functions](docs/figures/advanced_classic23.png)
+
+### Comprehensive comparison (CEC 2022)
+
+| Algorithm | Avg. rank | CPS | Avg. time (s) | W/T/L |
+| --- | --- | --- | --- | --- |
+| **SSA** | **1.67** | **0.9336** | 0.0713 | Reference |
+| GA | 2.75 | 0.8992 | 0.0543 | 3/4/5 |
+| Monte Carlo | 3.00 | 0.7250 | 0.0436 | 0/1/11 |
+| SQP | 3.92 | 0.4168 | 0.0031 | 0/0/12 |
+| SA | 4.67 | 0.1112 | **0.0011** | 0/0/12 |
+
+![Mean convergence curves of SSA, GA, MC, SQP and SA on CEC 2022](docs/figures/comprehensive_cec2022.png)
+
+### GA-SSA against the baselines (CEC 2022)
+
+| Algorithm | Avg. rank | CPS | Avg. time (s) | W/T/L |
+| --- | --- | --- | --- | --- |
+| **GA-SSA** | **1.17** | **1.0000** | 0.1480 | Reference |
+| SSA | 2.58 | 0.8605 | 0.0668 | 0/3/9 |
+| GA | 2.67 | 0.8907 | 0.0511 | 1/2/9 |
+| Monte Carlo | 4.00 | 0.6935 | 0.0405 | 0/0/12 |
+| SQP | 4.92 | 0.4029 | 0.0031 | 0/0/12 |
+| SA | 5.67 | 0.1069 | **0.0010** | 0/1/11 |
+
+![Mean convergence curves of GA-SSA and the baselines on CEC 2022](docs/figures/proposed_cec2022.png)
+
+### Synthetic goaf inversion
+
+Nine synthetic deformation fields were generated with the probability integral method. They were contaminated with long-wavelength atmospheric delay, terrain-dependent residuals and Gaussian noise. Each optimizer estimated *H*, *m*, *L* and *W* within 200 iterations.
+
+| Method | Max. mean relative error over the 9 samples |
+| --- | --- |
+| **GA-SSA** | **3.5%** |
+| GA-PSO | 5.7% |
+| PSO, GA, MC | up to 11.9% |
+
+For GA-SSA, the relative error is at most 3.1% for mining depth, below 4.1% for mining thickness and below 4.3% for strike and dip lengths. The inversion code is not part of this repository.
+
+### Reproducing the benchmarks
+
 Each run of `run_benchmark` writes the following files to `results/<preset>/`:
 
 | File | Content |
@@ -204,7 +267,7 @@ Each run of `run_benchmark` writes the following files to `results/<preset>/`:
 | `raw_results.mat` | Final values and run times of all runs, and the mean convergence curves |
 | `convergence.pdf` | Mean convergence curves |
 
-Benchmark tables and figures will be added here after the experiments are re-run with this version of the code.
+The SQP baseline in this repository uses MATLAB's default `fmincon` settings, so re-running it can give SQP values that differ from the tables above.
 
 ## Acknowledgements
 
