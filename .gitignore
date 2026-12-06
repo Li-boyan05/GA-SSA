@@ -1,0 +1,9 @@
+# MATLAB
+*.asv
+*.mex*
+
+# Experiment outputs (regenerate with run_benchmark)
+results/
+
+# OS
+.DS_Store
